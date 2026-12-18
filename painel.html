@@ -1,0 +1,1811 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Criatório RM | Painel</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #080808;
+    --panel: #111;
+    --card: #171717;
+    --border: #ffffff18;
+    --white: #fff;
+    --gray: #999;
+    --silver: #d5d5d5;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+}
+
+/* ANIMAÇÃO DE ENTRADA */
+
+.welcome {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #050505;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    animation: welcomeExit 1s ease 3.5s forwards;
+}
+
+.welcome h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 7vw, 70px);
+    letter-spacing: 8px;
+    text-align: center;
+    animation: fadeUp 1.2s ease;
+}
+
+.welcome p {
+    color: #aaa;
+    letter-spacing: 4px;
+    font-size: 11px;
+    margin-top: 20px;
+    text-align: center;
+    animation: fadeUp 1.5s ease;
+}
+
+.welcome-line {
+    width: 0;
+    height: 2px;
+    background: white;
+    margin-top: 30px;
+    animation: lineGrow 2s ease forwards;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes lineGrow {
+    to { width: 220px; }
+}
+
+@keyframes welcomeExit {
+    to { opacity: 0; visibility: hidden; }
+}
+
+/* ESTRUTURA */
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+    animation: dashboardEntry 1s ease 3.7s both;
+}
+
+@keyframes dashboardEntry {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* MENU LATERAL */
+
+.sidebar {
+    width: 260px;
+    background: #0d0d0d;
+    border-right: 1px solid var(--border);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.brand {
+    padding: 10px 12px 35px;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    letter-spacing: 3px;
+}
+
+.brand p {
+    color: #888;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 8px;
+}
+
+.menu-title {
+    color: #666;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin: 30px 12px 15px;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.menu a {
+    color: #999;
+    text-decoration: none;
+    padding: 14px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    transition: .3s;
+}
+
+.menu a:hover,
+.menu a.active {
+    background: #ffffff12;
+    color: white;
+    border-left: 3px solid white;
+}
+
+.menu a span {
+    font-size: 10px;
+    color: #777;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+}
+
+.sidebar-footer p {
+    color: #777;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* CONTEÚDO */
+
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 35px;
+}
+
+/* TOPO */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 25px;
+    margin-bottom: 35px;
+}
+
+.topbar small {
+    color: #777;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.topbar h1 {
+    font-size: 25px;
+    margin-top: 7px;
+    font-weight: 600;
+}
+
+.user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 42px;
+    height: 42px;
+    border: 1px solid #888;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.user-info strong {
+    font-size: 12px;
+}
+
+.user-info p {
+    font-size: 10px;
+    color: #888;
+    margin-top: 4px;
+}
+
+/* BOAS-VINDAS */
+
+.welcome-text {
+    margin-bottom: 30px;
+}
+
+.welcome-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+}
+
+.welcome-text p {
+    color: #888;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+/* CARDS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    background: linear-gradient(145deg, #191919, #101010);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    transition: .3s;
+}
+
+.stat-card:hover {
+    border-color: #888;
+    transform: translateY(-4px);
+}
+
+.stat-card small {
+    color: #999;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.stat-card h2 {
+    font-size: 32px;
+    margin-top: 18px;
+}
+
+.stat-card p {
+    color: #777;
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+/* SEÇÕES */
+
+.section {
+    display: none;
+    animation: sectionIn .4s ease;
+}
+
+.section.active {
+    display: block;
+}
+
+@keyframes sectionIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.section-title h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+}
+
+.section-title p {
+    color: #888;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+/* PAINÉIS */
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.panel h3 {
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+/* BOTÕES */
+
+.btn {
+    padding: 12px 18px;
+    border: 1px solid white;
+    border-radius: 7px;
+    background: white;
+    color: black;
+    font-weight: 700;
+    font-size: 11px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: transparent;
+    color: white;
+}
+
+.btn-secondary {
+    background: transparent;
+    color: white;
+    border-color: #555;
+}
+
+/* FORMULÁRIOS */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.field label {
+    color: #aaa;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    padding: 14px;
+    background: #080808;
+    border: 1px solid #ffffff22;
+    border-radius: 7px;
+    color: white;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color: white;
+}
+
+.field select option {
+    background: #111;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+/* TABELAS */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+}
+
+th {
+    text-align: left;
+    color: #888;
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 15px 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+td {
+    padding: 17px 12px;
+    font-size: 12px;
+    border-bottom: 1px solid #ffffff10;
+    color: #ddd;
+}
+
+.empty {
+    text-align: center;
+    color: #777;
+    padding: 35px;
+}
+
+.delete-btn {
+    background: transparent;
+    border: 1px solid #555;
+    color: white;
+    padding: 7px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 10px;
+}
+
+.delete-btn:hover {
+    background: white;
+    color: black;
+}
+
+/* CHOCADEIRA */
+
+.incubator-banner {
+    background: linear-gradient(120deg, #252525, #101010);
+    border: 1px solid #ffffff25;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.incubator-banner small {
+    color: #999;
+    letter-spacing: 2px;
+}
+
+.incubator-banner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    margin-top: 12px;
+}
+
+.incubator-banner p {
+    color: #999;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* RESPONSIVO */
+
+@media(max-width: 1000px) {
+    .sidebar {
+        width: 220px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .main {
+        padding: 25px;
+    }
+}
+
+@media(max-width: 700px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .brand {
+        padding-bottom: 15px;
+    }
+
+    .menu {
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 12px 0;
+    }
+
+    .menu a {
+        white-space: nowrap;
+        font-size: 11px;
+    }
+
+    .menu-title,
+    .sidebar-footer {
+        display: none;
+    }
+
+    .main {
+        padding: 20px 15px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+}
+
+@media(max-width: 420px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar h1 {
+        font-size: 19px;
+    }
+
+    .user-info {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="welcome">
+    <h1>CRIATÓRIO RM</h1>
+    <p>EXCELÊNCIA NÃO SE COMPRA, SE ADQUIRE.</p>
+    <div class="welcome-line"></div>
+</div>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <h2>CRIATÓRIO RM</h2>
+            <p>GESTÃO E EXCELÊNCIA</p>
+        </div>
+
+        <p class="menu-title">GERENCIAMENTO</p>
+
+        <nav class="menu">
+            <a href="#" class="active" data-section="inicio"><span>01</span> Visão geral</a>
+            <a href="#" data-section="aves"><span>02</span> Aves</a>
+            <a href="#" data-section="matrizes"><span>03</span> Matrizes</a>
+            <a href="#" data-section="pastores"><span>04</span> Pastores</a>
+            <a href="#" data-section="anilhas"><span>05</span> Anilhas</a>
+            <a href="#" data-section="pintinhos"><span>06</span> Pintinhos</a>
+            <a href="#" data-section="apresentacoes"><span>07</span> Apresentações</a>
+            <a href="#" data-section="chocadeira"><span>08</span> Chocadeira</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>CRIATÓRIO RM</p>
+            <p>Excelência na criação de aves.</p>
+            <p>Versão 1.0.0</p>
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <small>CRIATÓRIO RM / ADMINISTRAÇÃO</small>
+                <h1 id="pageTitle">Visão geral</h1>
+            </div>
+
+            <div class="user">
+                <div class="avatar">RM</div>
+                <div class="user-info">
+                    <strong>Administrador</strong>
+                    <p>Gestor do sistema</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- INÍCIO -->
+
+        <section class="section active" id="inicio">
+
+            <div class="welcome-text">
+                <h2>Bem-vindo ao Criatório RM.</h2>
+                <p>Gerencie sua criação e acompanhe os resultados.</p>
+            </div>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <small>TOTAL DE AVES</small>
+                    <h2 id="contadorAves">0</h2>
+                    <p>Aves cadastradas</p>
+                </div>
+
+                <div class="stat-card">
+                    <small>MATRIZES</small>
+                    <h2 id="contadorMatrizes">0</h2>
+                    <p>Matrizes registradas</p>
+                </div>
+
+                <div class="stat-card">
+                    <small>PASTORES</small>
+                    <h2 id="contadorPastores">0</h2>
+                    <p>Registros cadastrados</p>
+                </div>
+
+                <div class="stat-card">
+                    <small>ANILHAS</small>
+                    <h2 id="contadorAnilhas">0</h2>
+                    <p>Identificações registradas</p>
+                </div>
+
+                <div class="stat-card">
+                    <small>PINTINHOS</small>
+                    <h2 id="totalPintinhos">0</h2>
+                    <p>Nascimentos registrados</p>
+                </div>
+
+                <div class="stat-card">
+                    <small>CHOCADEIRA</small>
+                    <h2 id="totalNascimentos">0</h2>
+                    <p>Registros de nascimento</p>
+                </div>
+
+            </div>
+
+            <div class="panel">
+                <h3>Controle de criação</h3>
+                <p style="color:#888;font-size:13px;line-height:1.8">
+                    Utilize o menu lateral para gerenciar as aves,
+                    controlar matrizes, acompanhar anilhas e registrar
+                    os nascimentos da chocadeira.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- AVES -->
+
+        <section class="section" id="aves">
+
+            <div class="section-title">
+                <div>
+                    <h2>Gerenciamento de aves</h2>
+                    <p>Controle e cadastro das aves do criatório.</p>
+                </div>
+                <button class="btn" onclick="mostrarCadastro('aves')">NOVA AVE +</button>
+            </div>
+
+            <div class="panel" id="cadastro-aves" style="display:none">
+                <h3>Cadastrar ave</h3>
+
+                <form class="form-grid" onsubmit="cadastrarItem(event,'aves')">
+
+                    <div class="field">
+                        <label>IDENTIFICAÇÃO</label>
+                        <input required placeholder="Nome ou código">
+                    </div>
+
+                    <div class="field">
+                        <label>RAÇA</label>
+                        <input required placeholder="Raça da ave">
+                    </div>
+
+                    <div class="field">
+                        <label>SEXO</label>
+                        <select required>
+                            <option value="">Selecione</option>
+                            <option>Macho</option>
+                            <option>Fêmea</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>COR DA ANILHA</label>
+                        <select>
+                            <option value="">Selecione a cor</option>
+                            <option>Vermelha</option>
+                            <option>Azul</option>
+                            <option>Verde</option>
+                            <option>Amarela</option>
+                            <option>Branca</option>
+                            <option>Preta</option>
+                            <option>Laranja</option>
+                            <option>Roxa</option>
+                            <option>Rosa</option>
+                            <option>Outra</option>
+                        </select>
+                    </div>
+
+                    <div class="full">
+                        <button class="btn">SALVAR AVE</button>
+                    </div>
+
+                </form>
+            </div>
+
+            <div class="panel">
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>IDENTIFICAÇÃO</th>
+                                <th>RAÇA</th>
+                                <th>SEXO</th>
+                                <th>COR DA ANILHA</th>
+                                <th>AÇÃO</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-aves"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- MATRIZES -->
+
+        <section class="section" id="matrizes">
+
+            <div class="section-title">
+                <div>
+                    <h2>Matrizes</h2>
+                    <p>Controle das aves destinadas à reprodução.</p>
+                </div>
+                <button class="btn" onclick="mostrarCadastro('matrizes')">NOVA MATRIZ +</button>
+            </div>
+
+            <div class="panel" id="cadastro-matrizes" style="display:none">
+                <h3>Cadastrar matriz</h3>
+
+                <form class="form-grid" onsubmit="cadastrarItem(event,'matrizes')">
+
+                    <div class="field">
+                        <label>IDENTIFICAÇÃO</label>
+                        <input required placeholder="Código da matriz">
+                    </div>
+
+                    <div class="field">
+                        <label>RAÇA</label>
+                        <input required placeholder="Raça">
+                    </div>
+
+                    <div class="field">
+                        <label>COR DA ANILHA</label>
+                        <select>
+                            <option value="">Selecione a cor</option>
+                            <option>Vermelha</option>
+                            <option>Azul</option>
+                            <option>Verde</option>
+                            <option>Amarela</option>
+                            <option>Branca</option>
+                            <option>Preta</option>
+                            <option>Laranja</option>
+                            <option>Roxa</option>
+                            <option>Rosa</option>
+                            <option>Outra</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>DATA DE CADASTRO</label>
+                        <input type="date" required>
+                    </div>
+
+                    <div class="full">
+                        <button class="btn">SALVAR MATRIZ</button>
+                    </div>
+
+                </form>
+            </div>
+
+            <div class="panel">
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>IDENTIFICAÇÃO</th>
+                                <th>RAÇA</th>
+                                <th>COR DA ANILHA</th>
+                                <th>CADASTRO</th>
+                                <th>AÇÃO</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-matrizes"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- PASTORES -->
+
+        <section class="section" id="pastores">
+
+            <div class="section-title">
+                <div>
+                    <h2>Pastores</h2>
+                    <p>Controle dos registros de pastores.</p>
+                </div>
+                <button class="btn" onclick="mostrarCadastro('pastores')">NOVO REGISTRO +</button>
+            </div>
+
+            <div class="panel" id="cadastro-pastores" style="display:none">
+                <h3>Novo registro</h3>
+
+                <form class="form-grid" onsubmit="cadastrarItem(event,'pastores')">
+
+                    <div class="field">
+                        <label>IDENTIFICAÇÃO</label>
+                        <input required placeholder="Nome ou código">
+                    </div>
+
+                    <div class="field">
+                        <label>DESCRIÇÃO</label>
+                        <input placeholder="Informações adicionais">
+                    </div>
+
+                    <div class="full">
+                        <button class="btn">SALVAR REGISTRO</button>
+                    </div>
+
+                </form>
+            </div>
+
+            <div class="panel">
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>IDENTIFICAÇÃO</th>
+                                <th>DESCRIÇÃO</th>
+                                <th>AÇÃO</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-pastores"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ANILHAS -->
+
+        <section class="section" id="anilhas">
+
+            <div class="section-title">
+                <div>
+                    <h2>Controle de anilhas</h2>
+                    <p>Identificação e organização das aves por cor e raça.</p>
+                </div>
+                <button class="btn" onclick="mostrarCadastro('anilhas')">NOVA ANILHA +</button>
+            </div>
+
+            <div class="panel" id="cadastro-anilhas" style="display:none">
+
+                <h3>Registrar anilha</h3>
+
+                <form class="form-grid" onsubmit="cadastrarItem(event,'anilhas')">
+
+                    <div class="field">
+                        <label>COR DA ANILHA</label>
+                        <select required>
+                            <option value="">Selecione a cor</option>
+                            <option>Vermelha</option>
+                            <option>Azul</option>
+                            <option>Verde</option>
+                            <option>Amarela</option>
+                            <option>Branca</option>
+                            <option>Preta</option>
+                            <option>Laranja</option>
+                            <option>Roxa</option>
+                            <option>Rosa</option>
+                            <option>Outra</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>RAÇA</label>
+                        <input type="text" required placeholder="Raça da ave">
+                    </div>
+
+                    <div class="full">
+                        <button class="btn">SALVAR ANILHA</button>
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="panel">
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>COR DA ANILHA</th>
+                                <th>RAÇA</th>
+                                <th>AÇÃO</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-anilhas"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- PINTINHOS -->
+
+        <section class="section" id="pintinhos">
+
+            <div class="section-title">
+                <div>
+                    <h2>Controle de pintinhos</h2>
+                    <p>Acompanhamento dos pintinhos nascidos.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Resumo de nascimentos</h3>
+
+                <div class="stats" style="margin:0">
+
+                    <div class="stat-card">
+                        <small>TOTAL DE PINTINHOS</small>
+                        <h2 id="pintinhosResumo">0</h2>
+                        <p>Registrados no sistema</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <small>REGISTROS DE NASCIMENTO</small>
+                        <h2 id="registrosResumo">0</h2>
+                        <p>Grupos registrados</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Histórico de nascimentos</h3>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>DATA</th>
+                                <th>PAI</th>
+                                <th>MÃE</th>
+                                <th>QUANTIDADE</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-pintinhos"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- APRESENTAÇÕES -->
+
+        <section class="section" id="apresentacoes">
+
+            <div class="section-title">
+                <div>
+                    <h2>Controle de apresentações</h2>
+                    <p>Registre os resultados e os banhos realizados em cada apresentação.</p>
+                </div>
+
+                <button class="btn" onclick="mostrarCadastro('apresentacoes')">
+                    NOVA APRESENTAÇÃO +
+                </button>
+            </div>
+
+            <div class="panel" id="cadastro-apresentacoes" style="display:none">
+
+                <h3>Registrar apresentação</h3>
+
+                <form class="form-grid" onsubmit="cadastrarApresentacao(event)">
+
+                    <div class="field">
+                        <label>DATA DA APRESENTAÇÃO</label>
+                        <input type="date" id="dataApresentacao" required>
+                    </div>
+
+                    <div class="field">
+                        <label>IDENTIFICAÇÃO DA AVE</label>
+                        <input type="text" id="aveApresentacao"
+                               placeholder="Nome ou identificação" required>
+                    </div>
+
+                    <div class="field">
+                        <label>VITÓRIAS</label>
+                        <input type="number" id="vitorias" min="0"
+                               step="1" value="0" required>
+                    </div>
+
+                    <div class="field">
+                        <label>EMPATES</label>
+                        <input type="number" id="empates" min="0"
+                               step="1" value="0" required>
+                    </div>
+
+                    <div class="field">
+                        <label>DERROTAS</label>
+                        <input type="number" id="derrotas" min="0"
+                               step="1" value="0" required>
+                    </div>
+
+                    <div class="field">
+                        <label>BANHOS REALIZADOS</label>
+                        <select id="banhos" required>
+                            <option value="0">Nenhum banho</option>
+                            <option value="1">1 banho</option>
+                            <option value="2">2 banhos</option>
+                            <option value="3">3 banhos</option>
+                        </select>
+                    </div>
+
+                    <div class="full">
+                        <button type="submit" class="btn">
+                            SALVAR APRESENTAÇÃO
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="panel">
+
+                <h3>Planilha de apresentações</h3>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>DATA</th>
+                                <th>AVE</th>
+                                <th>VITÓRIAS</th>
+                                <th>EMPATES</th>
+                                <th>DERROTAS</th>
+                                <th>BANHOS</th>
+                                <th>AÇÃO</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tabela-apresentacoes"></tbody>
+                    </table>
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <h3>Resumo das apresentações</h3>
+
+                <div class="stats" style="margin:0">
+
+                    <div class="stat-card">
+                        <small>TOTAL DE VITÓRIAS</small>
+                        <h2 id="resumoVitorias">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <small>TOTAL DE EMPATES</small>
+                        <h2 id="resumoEmpates">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <small>TOTAL DE DERROTAS</small>
+                        <h2 id="resumoDerrotas">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <small>TOTAL DE BANHOS</small>
+                        <h2 id="resumoBanhos">0</h2>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CHOCADEIRA -->
+
+        <section class="section" id="chocadeira">
+
+            <div class="section-title">
+                <div>
+                    <h2>Controle da chocadeira</h2>
+                    <p>Gerencie os ciclos de incubação e os nascimentos.</p>
+                </div>
+            </div>
+
+            <div class="incubator-banner">
+                <small>CRIATÓRIO RM / INCUBAÇÃO</small>
+                <h2>Registro de nascimentos</h2>
+                <p>Documente cada nascimento e mantenha o histórico genealógico das aves.</p>
+            </div>
+
+            <div class="panel">
+
+                <h3>Registrar nascimento</h3>
+
+                <form id="formNascimento" class="form-grid">
+
+                    <div class="field">
+                        <label>DATA DO NASCIMENTO</label>
+                        <input type="date" id="dataNascimento" required>
+                    </div>
+
+                    <div class="field">
+                        <label>QUANTIDADE DE PINTINHOS</label>
+                        <input type="number" id="quantidade" min="1" step="1" placeholder="Quantidade nascida" required>
+                    </div>
+
+                    <div class="field">
+                        <label>IDENTIFICAÇÃO DO PAI</label>
+                        <input type="text" id="pai" placeholder="Nome ou identificação do galo" required>
+                    </div>
+
+                    <div class="field">
+                        <label>IDENTIFICAÇÃO DA MÃE</label>
+                        <input type="text" id="mae" placeholder="Nome ou identificação da matriz" required>
+                    </div>
+
+                    <div class="field full">
+                        <label>OBSERVAÇÕES</label>
+                        <textarea id="observacao" rows="3" placeholder="Informações adicionais sobre o nascimento"></textarea>
+                    </div>
+
+                    <div class="full">
+                        <button type="submit" class="btn">
+                            REGISTRAR NASCIMENTO →
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="panel">
+
+                <h3>Histórico da chocadeira</h3>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>DATA</th>
+                                <th>PAI</th>
+                                <th>MÃE</th>
+                                <th>PINTINHOS</th>
+                                <th>OBSERVAÇÕES</th>
+                                <th>AÇÃO</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="historicoNascimento"></tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script>
+
+/* =====================================
+   ARMAZENAMENTO LOCAL
+===================================== */
+
+const CHAVE_STORAGE = "criatorio_rm_dados";
+
+function carregarDados() {
+
+    try {
+
+        const salvo = localStorage.getItem(CHAVE_STORAGE);
+
+        if (salvo) {
+
+            const dados = JSON.parse(salvo);
+
+            return {
+                aves: Array.isArray(dados.aves) ? dados.aves : [],
+                matrizes: Array.isArray(dados.matrizes) ? dados.matrizes : [],
+                pastores: Array.isArray(dados.pastores) ? dados.pastores : [],
+                anilhas: Array.isArray(dados.anilhas) ? dados.anilhas : [],
+                nascimentos: Array.isArray(dados.nascimentos) ? dados.nascimentos : [],
+                apresentacoes: Array.isArray(dados.apresentacoes) ? dados.apresentacoes : []
+            };
+        }
+
+    } catch (erro) {
+
+        console.error("Erro ao carregar dados:", erro);
+
+    }
+
+    return {
+        aves: [],
+        matrizes: [],
+        pastores: [],
+        anilhas: [],
+        nascimentos: [],
+        apresentacoes: []
+    };
+
+}
+
+const dadosSalvos = carregarDados();
+
+const dados = {
+    aves: dadosSalvos.aves,
+    matrizes: dadosSalvos.matrizes,
+    pastores: dadosSalvos.pastores,
+    anilhas: dadosSalvos.anilhas,
+    apresentacoes: dadosSalvos.apresentacoes
+};
+
+let nascimentos = dadosSalvos.nascimentos;
+
+
+function salvarDados() {
+
+    try {
+
+        localStorage.setItem(CHAVE_STORAGE, JSON.stringify({
+            ...dados,
+            nascimentos: nascimentos
+        }));
+
+    } catch (erro) {
+
+        console.error("Erro ao salvar dados:", erro);
+
+        alert("Não foi possível salvar os dados no navegador.");
+
+    }
+
+}
+
+
+/* =====================================
+   NAVEGAÇÃO
+===================================== */
+
+const links = document.querySelectorAll(".menu a");
+const sections = document.querySelectorAll(".section");
+
+links.forEach(link => {
+
+    link.addEventListener("click", function(e) {
+
+        e.preventDefault();
+
+        const destino = this.dataset.section;
+
+        sections.forEach(section => {
+            section.classList.remove("active");
+        });
+
+        links.forEach(item => {
+            item.classList.remove("active");
+        });
+
+        document.getElementById(destino).classList.add("active");
+
+        this.classList.add("active");
+
+        document.getElementById("pageTitle").textContent =
+            this.textContent.trim().replace(/^\d+\s*/, "");
+
+    });
+
+});
+
+
+/* =====================================
+   ABRIR E FECHAR CADASTROS
+===================================== */
+
+function mostrarCadastro(tipo) {
+
+    const painel = document.getElementById("cadastro-" + tipo);
+
+    painel.style.display =
+        painel.style.display === "none" ? "block" : "none";
+
+}
+
+
+/* =====================================
+   CADASTRAMENTO DE INFORMAÇÕES
+===================================== */
+
+const colunas = {
+    aves: 4,
+    matrizes: 4,
+    pastores: 2,
+    anilhas: 2
+};
+
+
+function cadastrarItem(event, tipo) {
+
+    event.preventDefault();
+
+    const formulario = event.target;
+
+    const valores = Array.from(
+        formulario.querySelectorAll("input, select")
+    ).map(campo => campo.value.trim());
+
+    dados[tipo].push(valores);
+
+    salvarDados();
+
+    atualizarTabela(tipo);
+
+    formulario.reset();
+
+    document.getElementById("cadastro-" + tipo).style.display = "none";
+
+    atualizarContadores();
+
+}
+
+
+/* =====================================
+   ATUALIZAR TABELAS
+===================================== */
+
+function atualizarTabela(tipo) {
+
+    const tabela = document.getElementById("tabela-" + tipo);
+
+    tabela.innerHTML = "";
+
+    if (dados[tipo].length === 0) {
+
+        tabela.innerHTML = `
+            <tr>
+                <td colspan="${colunas[tipo] + 1}" class="empty">
+                    Nenhum registro cadastrado.
+                </td>
+            </tr>
+        `;
+
+        return;
+
+    }
+
+    dados[tipo].forEach((item, index) => {
+
+        const linha = document.createElement("tr");
+
+        item.forEach(valor => {
+
+            const celula = document.createElement("td");
+
+            celula.textContent = valor || "-";
+
+            linha.appendChild(celula);
+
+        });
+
+        const acao = document.createElement("td");
+
+        const botao = document.createElement("button");
+
+        botao.className = "delete-btn";
+        botao.textContent = "EXCLUIR";
+
+        botao.onclick = () => {
+
+            if (!confirm("Deseja realmente excluir este registro?")) {
+                return;
+            }
+
+            dados[tipo].splice(index, 1);
+
+            salvarDados();
+
+            atualizarTabela(tipo);
+
+            atualizarContadores();
+
+        };
+
+        acao.appendChild(botao);
+
+        linha.appendChild(acao);
+
+        tabela.appendChild(linha);
+
+    });
+
+}
+
+
+/* =====================================
+   REGISTRAR NASCIMENTOS
+===================================== */
+
+document.getElementById("formNascimento").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const registro = {
+
+        data: document.getElementById("dataNascimento").value,
+
+        quantidade: Number(document.getElementById("quantidade").value),
+
+        pai: document.getElementById("pai").value.trim(),
+
+        mae: document.getElementById("mae").value.trim(),
+
+        observacao: document.getElementById("observacao").value.trim()
+
+    };
+
+    nascimentos.push(registro);
+
+    salvarDados();
+
+    atualizarNascimentos();
+
+    this.reset();
+
+    alert("Nascimento registrado com sucesso!");
+
+});
+
+
+/* =====================================
+   ATUALIZAR HISTÓRICO DE NASCIMENTOS
+===================================== */
+
+function atualizarNascimentos() {
+
+    const tabela = document.getElementById("historicoNascimento");
+
+    const tabelaPintinhos = document.getElementById("tabela-pintinhos");
+
+    tabela.innerHTML = "";
+
+    tabelaPintinhos.innerHTML = "";
+
+    nascimentos.forEach((item, index) => {
+
+        const linha = document.createElement("tr");
+
+        const valores = [
+            formatarData(item.data),
+            item.pai,
+            item.mae,
+            item.quantidade,
+            item.observacao || "-"
+        ];
+
+        valores.forEach(valor => {
+
+            const celula = document.createElement("td");
+
+            celula.textContent = valor;
+
+            linha.appendChild(celula);
+
+        });
+
+        const acao = document.createElement("td");
+
+        const botao = document.createElement("button");
+
+        botao.className = "delete-btn";
+
+        botao.textContent = "EXCLUIR";
+
+        botao.onclick = () => {
+
+            if (!confirm("Deseja realmente excluir este nascimento?")) {
+                return;
+            }
+
+            nascimentos.splice(index, 1);
+
+            salvarDados();
+
+            atualizarNascimentos();
+
+        };
+
+        acao.appendChild(botao);
+
+        linha.appendChild(acao);
+
+        tabela.appendChild(linha);
+
+
+        const linhaPintinho = document.createElement("tr");
+
+        [
+            formatarData(item.data),
+            item.pai,
+            item.mae,
+            item.quantidade
+        ].forEach(valor => {
+
+            const celula = document.createElement("td");
+
+            celula.textContent = valor;
+
+            linhaPintinho.appendChild(celula);
+
+        });
+
+        tabelaPintinhos.appendChild(linhaPintinho);
+
+    });
+
+
+    if (nascimentos.length === 0) {
+
+        tabela.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty">
+                    Nenhum nascimento registrado.
+                </td>
+            </tr>
+        `;
+
+        tabelaPintinhos.innerHTML = `
+            <tr>
+                <td colspan="4" class="empty">
+                    Nenhum nascimento registrado.
+                </td>
+            </tr>
+        `;
+
+    }
+
+    atualizarContadores();
+
+}
+
+
+/* =====================================
+   APRESENTAÇÕES
+===================================== */
+
+function cadastrarApresentacao(event) {
+
+    event.preventDefault();
+
+    const registro = {
+
+        data: document.getElementById("dataApresentacao").value,
+
+        ave: document.getElementById("aveApresentacao").value.trim(),
+
+        vitorias: Number(document.getElementById("vitorias").value),
+
+        empates: Number(document.getElementById("empates").value),
+
+        derrotas: Number(document.getElementById("derrotas").value),
+
+        banhos: Number(document.getElementById("banhos").value)
+
+    };
+
+    dados.apresentacoes.push(registro);
+
+    salvarDados();
+
+    atualizarApresentacoes();
+
+    event.target.reset();
+
+    document.getElementById("vitorias").value = 0;
+    document.getElementById("empates").value = 0;
+    document.getElementById("derrotas").value = 0;
+    document.getElementById("banhos").value = "0";
+
+    document.getElementById("cadastro-apresentacoes").style.display = "none";
+
+    alert("Apresentação registrada com sucesso!");
+
+}
+
+
+function atualizarApresentacoes() {
+
+    const tabela = document.getElementById("tabela-apresentacoes");
+
+    tabela.innerHTML = "";
+
+    let totalVitorias = 0;
+    let totalEmpates = 0;
+    let totalDerrotas = 0;
+    let totalBanhos = 0;
+
+    dados.apresentacoes.forEach((item, index) => {
+
+        totalVitorias += Number(item.vitorias || 0);
+        totalEmpates += Number(item.empates || 0);
+        totalDerrotas += Number(item.derrotas || 0);
+        totalBanhos += Number(item.banhos || 0);
+
+        const linha = document.createElement("tr");
+
+        const valores = [
+            formatarData(item.data),
+            item.ave,
+            item.vitorias,
+            item.empates,
+            item.derrotas,
+            item.banhos
+        ];
+
+        valores.forEach(valor => {
+
+            const celula = document.createElement("td");
+
+            celula.textContent = valor ?? "-";
+
+            linha.appendChild(celula);
+
+        });
+
+        const acao = document.createElement("td");
+
+        const botao = document.createElement("button");
+
+        botao.className = "delete-btn";
+        botao.textContent = "EXCLUIR";
+
+        botao.onclick = () => {
+
+            if (!confirm("Deseja excluir esta apresentação?")) {
+                return;
+            }
+
+            dados.apresentacoes.splice(index, 1);
+
+            salvarDados();
+
+            atualizarApresentacoes();
+
+        };
+
+        acao.appendChild(botao);
+
+        linha.appendChild(acao);
+
+        tabela.appendChild(linha);
+
+    });
+
+    if (dados.apresentacoes.length === 0) {
+
+        tabela.innerHTML = `
+            <tr>
+                <td colspan="7" class="empty">
+                    Nenhuma apresentação registrada.
+                </td>
+            </tr>
+        `;
+
+    }
+
+    document.getElementById("resumoVitorias").textContent = totalVitorias;
+
+    document.getElementById("resumoEmpates").textContent = totalEmpates;
+
+    document.getElementById("resumoDerrotas").textContent = totalDerrotas;
+
+    document.getElementById("resumoBanhos").textContent = totalBanhos;
+
+}
+
+
+/* =====================================
+   FORMATAR DATA
+===================================== */
+
+function formatarData(data) {
+
+    if (!data) return "-";
+
+    const partes = data.split("-");
+
+    return `${partes[2]}/${partes[1]}/${partes[0]}`;
+
+}
+
+
+/* =====================================
+   ATUALIZAR INDICADORES
+===================================== */
+
+function atualizarContadores() {
+
+    const totalPintinhos = nascimentos.reduce(
+        (total, item) => total + Number(item.quantidade || 0), 0
+    );
+
+    document.getElementById("totalPintinhos").textContent = totalPintinhos;
+
+    document.getElementById("pintinhosResumo").textContent = totalPintinhos;
+
+    document.getElementById("totalNascimentos").textContent = nascimentos.length;
+
+    document.getElementById("registrosResumo").textContent = nascimentos.length;
+
+    document.getElementById("contadorAves").textContent = dados.aves.length;
+
+    document.getElementById("contadorMatrizes").textContent = dados.matrizes.length;
+
+    document.getElementById("contadorPastores").textContent = dados.pastores.length;
+
+    document.getElementById("contadorAnilhas").textContent = dados.anilhas.length;
+
+}
+
+
+/* =====================================
+   CARREGAR TUDO AO ABRIR O PAINEL
+===================================== */
+
+function iniciarPainel() {
+
+    atualizarTabela("aves");
+
+    atualizarTabela("matrizes");
+
+    atualizarTabela("pastores");
+
+    atualizarTabela("anilhas");
+
+    atualizarNascimentos();
+
+    atualizarApresentacoes();
+
+    atualizarContadores();
+
+}
+
+iniciarPainel();
+
+</script>
+
+</body>
+</html>

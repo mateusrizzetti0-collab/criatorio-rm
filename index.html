@@ -1,0 +1,550 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Criatório RM | Acesso</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --black: #050505;
+    --dark: #101010;
+    --white: #ffffff;
+    --gray: #999999;
+    --silver: #d9d9d9;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    background: #050505;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* FUNDO */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+    radial-gradient(circle at 15% 50%, #44444430, transparent 35%),
+    radial-gradient(circle at 85% 20%, #ffffff12, transparent 30%);
+    pointer-events: none;
+}
+
+/* ANIMAÇÃO INICIAL */
+
+.welcome {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: #050505;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: welcomeExit 1s ease 3.5s forwards;
+}
+
+.welcome h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 7vw, 75px);
+    letter-spacing: 8px;
+    color: white;
+    text-align: center;
+    animation: fadeUp 1.3s ease;
+}
+
+.welcome p {
+    color: #c7c7c7;
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-top: 22px;
+    text-align: center;
+    animation: fadeUp 1.6s ease;
+}
+
+.welcome-line {
+    height: 1px;
+    width: 0;
+    background: white;
+    margin-top: 30px;
+    animation: lineGrow 2s ease forwards;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes lineGrow {
+    to { width: 230px; }
+}
+
+@keyframes welcomeExit {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* PAINEL PRINCIPAL */
+
+.container {
+    width: 1150px;
+    max-width: 94%;
+    min-height: 650px;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    border: 1px solid #ffffff30;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #101010;
+    box-shadow: 0 30px 100px #000000;
+    animation: panelEntry 1.2s ease 3.7s both;
+}
+
+@keyframes panelEntry {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* LADO DO GALO */
+
+.brand-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 45px;
+    overflow: hidden;
+
+    background:
+    linear-gradient(90deg, #00000040, #00000070),
+    linear-gradient(0deg, #000000e8, transparent 75%),
+    url('https://images.unsplash.com/photo-1586439962386-b955a873e20e?auto=format&fit=crop&w=1400&q=90')
+    center center / cover no-repeat;
+
+    filter: grayscale(100%);
+}
+
+.brand-panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-right: 1px solid #ffffff20;
+    background: linear-gradient(90deg, transparent 70%, #00000045);
+    pointer-events: none;
+}
+
+.brand-top,
+.brand-bottom {
+    position: relative;
+    z-index: 2;
+}
+
+.brand-top span {
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: #d1d1d1;
+}
+
+.brand-bottom h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 6vw, 76px);
+    line-height: 1;
+    letter-spacing: 5px;
+    color: white;
+    text-shadow: 0 5px 25px black;
+}
+
+.brand-bottom h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    line-height: 1.7;
+    color: #eeeeee;
+    margin-top: 25px;
+    text-transform: uppercase;
+}
+
+.brand-line {
+    width: 90px;
+    height: 2px;
+    background: white;
+    margin-bottom: 25px;
+}
+
+/* LADO DO LOGIN */
+
+.login-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 55px 48px;
+    background:
+    radial-gradient(circle at 100% 0%, #ffffff0c, transparent 40%),
+    #101010;
+}
+
+.login-header {
+    margin-bottom: 45px;
+}
+
+.login-header .tag {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #999;
+}
+
+.login-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 500;
+    margin-top: 15px;
+}
+
+.login-header p {
+    color: #999;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+/* CAMPOS */
+
+.input-group {
+    margin-bottom: 25px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 12px;
+    color: #d0d0d0;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 17px;
+    border-radius: 8px;
+    border: 1px solid #ffffff25;
+    background: #ffffff08;
+    color: white;
+    outline: none;
+    font-size: 14px;
+    transition: .4s;
+}
+
+.input-group input::placeholder {
+    color: #777;
+}
+
+.input-group input:focus {
+    border-color: white;
+    box-shadow: 0 0 18px #ffffff15;
+    background: #ffffff10;
+}
+
+/* OPÇÕES */
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: #aaa;
+    margin: 8px 0 30px;
+    gap: 10px;
+}
+
+.options label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.options input {
+    accent-color: white;
+}
+
+.options a {
+    color: white;
+    text-decoration: none;
+}
+
+.options a:hover {
+    text-decoration: underline;
+}
+
+/* BOTÃO */
+
+.login-button {
+    width: 100%;
+    padding: 18px;
+    background: white;
+    border: 1px solid white;
+    border-radius: 8px;
+    color: black;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .4s;
+}
+
+.login-button:hover {
+    background: transparent;
+    color: white;
+    box-shadow: 0 0 25px #ffffff20;
+    transform: translateY(-3px);
+}
+
+/* MENSAGEM */
+
+#mensagem {
+    display: none;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 20px;
+    color: white;
+}
+
+/* RODAPÉ */
+
+.footer {
+    border-top: 1px solid #ffffff15;
+    padding-top: 25px;
+    margin-top: 45px;
+    text-align: center;
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* RESPONSIVIDADE */
+
+@media(max-width: 800px) {
+
+    body {
+        overflow-y: auto;
+        padding: 25px 0;
+    }
+
+    .container {
+        grid-template-columns: 1fr;
+        max-width: 92%;
+    }
+
+    .brand-panel {
+        min-height: 350px;
+        padding: 30px;
+        background-position: center 35%;
+    }
+
+    .brand-bottom h1 {
+        font-size: 48px;
+    }
+
+    .brand-bottom h2 {
+        font-size: 15px;
+    }
+
+    .login-panel {
+        padding: 40px 30px;
+    }
+
+    .login-header {
+        margin-bottom: 30px;
+    }
+}
+
+@media(max-width: 400px) {
+    .brand-panel {
+        min-height: 280px;
+    }
+
+    .login-panel {
+        padding: 35px 22px;
+    }
+
+    .options {
+        font-size: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ABERTURA -->
+
+<div class="welcome">
+    <h1>CRIATÓRIO RM</h1>
+    <p>EXCELÊNCIA NÃO SE COMPRA, SE ADQUIRE.</p>
+    <div class="welcome-line"></div>
+</div>
+
+<!-- PAINEL PRINCIPAL -->
+
+<main class="container">
+
+    <!-- IDENTIDADE VISUAL -->
+
+    <section class="brand-panel">
+
+        <div class="brand-top">
+            <span>QUALIDADE • GENÉTICA • EXCELÊNCIA</span>
+        </div>
+
+        <div class="brand-bottom">
+
+            <div class="brand-line"></div>
+
+            <h1>CRIATÓRIO<br>RM</h1>
+
+            <h2>
+                Excelência não se compra,<br>
+                se adquire.
+            </h2>
+
+        </div>
+
+    </section>
+
+    <!-- LOGIN -->
+
+    <section class="login-panel">
+
+        <div class="login-header">
+
+            <span class="tag">Galos Combatentes</span>
+
+            <h2>Bem-vindo.</h2>
+
+            <p>Acesse o sistema do Criatório RM.</p>
+
+        </div>
+
+        <form id="loginForm">
+
+            <div class="input-group">
+
+                <label for="usuario">USUÁRIO OU E-MAIL</label>
+
+                <input
+                    type="text"
+                    id="usuario"
+                    placeholder="Digite seu usuário"
+                    required
+                >
+
+            </div>
+
+            <div class="input-group">
+
+                <label for="senha">SENHA</label>
+
+                <input
+                    type="password"
+                    id="senha"
+                    placeholder="Digite sua senha"
+                    required
+                >
+
+            </div>
+
+            <div class="options">
+
+                <label>
+                    <input type="checkbox">
+                    Lembrar de mim
+                </label>
+
+                <a href="#">Esqueceu a senha?</a>
+
+            </div>
+
+            <button class="login-button" type="submit">
+                ACESSAR SISTEMA →
+            </button>
+
+            <div id="mensagem"></div>
+
+        </form>
+
+        <footer class="footer">
+            © 2026 CRIATÓRIO RM. TODOS OS DIREITOS RESERVADOS.
+        </footer>
+
+    </section>
+
+</main>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const usuario = document.getElementById("usuario").value.trim();
+    const senha = document.getElementById("senha").value.trim();
+    const mensagem = document.getElementById("mensagem");
+
+    mensagem.style.display = "block";
+
+    if (
+        usuario === "galosrm@gmail.com" &&
+        senha === "123456789"
+    ) {
+
+        mensagem.style.color = "#ffffff";
+        mensagem.textContent = "Acesso autorizado! Entrando no sistema...";
+
+        setTimeout(function() {
+            window.location.href = "painel.html";
+        }, 1000);
+
+    } else {
+
+        mensagem.style.color = "#ff5555";
+        mensagem.textContent = "E-mail ou senha incorretos!";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
